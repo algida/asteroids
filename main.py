@@ -1,6 +1,7 @@
 # this allows us to use code from
 # the open-source pygame library
 # throughout this file
+import sys
 import pygame
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -22,13 +23,18 @@ def main():
     dt=0
     player = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
     asteroid_field = AsteroidField()
-    
+
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
         updatable_group.update(dt)
+
+        for a in asteroid_group:
+            if a.check_collision(player):
+                print("Game Over!")
+                sys.exit()
 
         for sprite in drawable_group:
             sprite.draw(screen)
